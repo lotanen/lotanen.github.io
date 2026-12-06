@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111416">
+<title>CampusConnect · EventChat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="campusconnect_eventchat.css">
+
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">
+    <div class="brandline"><span>CampusConnect</span><span class="tag">EVENTCHAT</span></div>
+    <div class="campus"><span class="icon" class="inline-style-1">location_on</span>Haaga-Helia Pasila</div>
+  </div>
+  <div class="avatar" aria-label="Oma profiili">🐾</div>
+</header>
+
+<main>
+<section class="screen active" id="events">
+  <div class="eyebrow">Löydä oma porukkasi</div>
+  <h1 class="page-title">Tapahtumat</h1>
+  <p class="sub" class="inline-style-2">Tutustu tapahtumiin ja löydä uusia opiskelukavereita jo ennen tapahtumapäivää.</p>
+  <article class="event-card">
+    <div class="event-visual">
+      <div class="visual-orbit"><span class="icon">celebration</span></div>
+      <div class="live"><span class="dot"></span>EventChat · 8 etsii porukkaa</div>
+      <div class="count"><span class="icon" class="inline-style-3">groups</span>142</div>
+    </div>
+    <div class="event-content">
+      <div class="meta">
+        <span><span class="icon">calendar_today</span>15.09.2027 · klo 17:00</span>
+        <span><span class="icon">location_on</span>Pasilan kampus</span>
+      </div>
+      <h2>Fuksiaiset 2027: Suuri Kastajaiskierros</h2>
+      <p class="description">Syksyn suurin opiskelijatapahtuma uusille fukseille! Tule tutustumaan kampukseen ja uusiin opiskelukavereihin leikkimielisissä rasteissa. Ei tarvitse tuntea ketään etukäteen.</p>
+      <div class="social"><div class="faces"><span class="face">EK</span><span class="face">MS</span><span class="face">AN</span><span class="face">+5</span></div><span>3 avointa ryhmää</span></div>
+      <button class="btn btn-primary btn-block" onclick="showScreen('details')"><span class="icon">forum</span>Löydä porukka & ilmoittaudu<span class="icon">arrow_forward</span></button>
+    </div>
+  </article>
+</section>
+
+<section class="screen" id="details">
+  <div class="subbar"><button class="back" onclick="showScreen('events')" aria-label="Takaisin"><span class="icon">arrow_back</span></button><h1>Tapahtuman tiedot</h1></div>
+  <div class="event-heading">
+    <div class="inline-style-4"><div class="eyebrow">Haaga-Helia · Pasila</div><h1 class="page-title" class="inline-style-5">Fuksiaiset 2027 – Syksyn aloitus</h1></div>
+    <div class="participant"><span class="icon" class="inline-style-6">groups</span><strong>142</strong><small>mukana</small></div>
+  </div>
+  <div class="info-box" class="inline-style-7">
+    <div class="info-line"><span class="icon">calendar_today</span><span>Keskiviikko 15.09.2027 klo 17:00</span></div>
+    <div class="info-line"><span class="icon">location_on</span><span>Haaga-Helia kampus, Pasila (Ratamestarinkatu 13)</span></div>
+  </div>
+  <section class="panel" class="inline-style-8">
+    <h3 class="inline-style-9"><span class="icon" class="inline-style-10">info</span>Tietoa tapahtumasta</h3>
+    <p class="description" class="inline-style-11">Tervetuloa juhlistamaan opintojen alkua ja löytämään elinikäisiä opiskelukavereita! Kierretään leikkimielisiä rasteja ympäri Pasilaa ja Helsinkiä rennolla meiningillä. Tapahtuma on matalan kynnyksen tapaaminen, johon voit tulla juuri sellaisena kuin olet – etkä taatusti jää yksin.</p>
+    <div class="tags" class="inline-style-12"><span class="chip">Haalarit / rento asu</span><span class="chip">Päihteetön vaihtoehto</span><span class="chip">Ilmainen aloitus</span></div>
+  </section>
+  <section class="match">
+    <div class="match-title"><span class="icon">forum</span>EventChat – porukkahaku</div>
+    <div><h3>Etsitkö porukkaa mukaan?</h3><p>Yhdistämme sinut automaattisesti 3–4 muun opiskelijan kanssa anonyymiin ennakkoryhmään. Näin teillä on tuttu porukka valmiina jo ennen saapumista!</p></div>
+    <label class="checkrow"><input id="optin" type="checkbox" checked onchange="toggleGroup()"><span><strong>Kyllä, haluan liittyä tapahtumaporukkaan</strong><small>Suositus kaikille seuraa etsiville opiskelijoille</small></span></label>
+    <div id="customizer">
+      <label class="fieldlabel" for="nickname"><span>Nimimerkki ennakkoryhmässä</span><span class="inline-style-13">● Täysi anonymiteetti</span></label>
+      <div class="nickrow"><input class="textinput" id="nickname" maxlength="24" value="RohkeaIlves_27" aria-label="Nimimerkki"><button class="btn btn-secondary" onclick="randomizeNick()" type="button"><span class="icon">casino</span>Arvo</button></div>
+      <div class="group-note" class="inline-style-14">👥 Ryhmässäsi on 3 muuta Haaga-Helian opiskelijaa. Voitte tutustua jo ennen tapahtumaa.</div>
+    </div>
+  </section>
+  <div class="sticky-action">
+    <button class="btn btn-primary btn-block" id="registerBtn" onclick="register()"><span class="icon">how_to_reg</span><span id="registerText">Ilmoittaudu & liity ryhmäkeskusteluun</span></button>
+    <p class="tiny">Ilmainen peruutus · Kutsulinkki suoraan sovellukseen</p>
+  </div>
+</section>
+
+<section class="screen chat-screen" id="chat">
+  <div class="subbar"><button class="back" onclick="showScreen('details')" aria-label="Takaisin tapahtumaan"><span class="icon">arrow_back</span></button><h1>Ryhmäkeskustelu</h1><button class="back" class="inline-style-15" aria-label="Ryhmän tiedot" onclick="toast('Ryhmässä on neljä osallistujaa')"><span class="icon">group</span></button></div>
+  <div class="chat-context">
+    <div class="context-top"><span><span class="dot" class="inline-style-16"></span>Fuksiaiset 2027 · Ryhmä 4</span><span class="online">4 paikalla</span></div>
+    <p>Kaikki täällä etsivät seuraa Fuksiaisiin. Voit jutella rennosti omalla eläinnimimerkilläsi!</p>
+  </div>
+  <div class="messages" id="messages" aria-live="polite">
+    <div class="message"><div class="avatar">🦊</div><div class="bubble-wrap"><div class="message-meta"><strong>Kettu_24</strong><span>16:14</span></div><div class="bubble">Moi kaikille! Onks kukaan muu Pasilan kampuksen ekavuotinen täällä? 👋</div></div></div>
+    <div class="message"><div class="avatar">🦉</div><div class="bubble-wrap"><div class="message-meta"><strong>Pöllö_91</strong><span>16:15</span></div><div class="bubble">Moi! Joo mä oon tietojenkäsittelyn fuksi, enkä tunne vielä ketään täältä 😅 Jännittää vähän mennä yksin!</div></div></div>
+    <div class="message mine"><div class="message-meta"><strong>Sinä (RohkeaIlves 🐾)</strong><span>16:16</span></div><div class="bubble">Moi! Mäki oon fuksi! Olisko ideaa nähdä vähän ennen aloitusta vaikka Pasilan asemalla tai Pasilan kampuksen pääaulassa? 😊</div><div class="message-meta">Toimitettu <span class="icon" class="inline-style-17">done_all</span></div></div>
+    <div class="message"><div class="avatar">🦊</div><div class="bubble-wrap"><div class="message-meta"><strong>Kettu_24</strong><span>16:17</span></div><div class="bubble">Joo ehdottomasti! Nähdään aulassa klo 16:30 niin mennään yhessä rasteille 🙌</div></div></div>
+    <div class="typing" id="typing"><div class="avatar" class="inline-style-18">🐻</div><div class="bubble">Karhu_08 kirjoittaa ···</div></div>
+  </div>
+  <form class="composer" id="chatForm">
+    <input id="messageInput" type="text" maxlength="500" autocomplete="off" placeholder="Kirjoita viesti ryhmälle..." aria-label="Kirjoita viesti">
+    <button class="send" type="submit" aria-label="Lähetä viesti"><span class="icon">send</span></button>
+  </form>
+</section>
+</main>
+</div>
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="success-icon"><span class="icon">celebration</span></div>
+    <h2 id="modalTitle">Olet mukana fuksiaisissa!</h2>
+    <p id="confirmationText">Sinut on lisätty neljän hengen ennakkoryhmään. Ryhmä odottaa sinua chatissa.</p>
+    <div class="group-note">Haaga-Helia Opiskelijat 2027 · Ryhmä #14<br><span class="inline-style-19">3 muuta odottaa sinua chatissa!</span></div>
+    <button class="btn btn-primary btn-block" onclick="openChat()">Avaa porukan chatti</button>
+    <button class="btn btn-secondary btn-block" onclick="closeModal()">Sulje</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const animalNicks=['RohkeaIlves','UteliasSopuli','RentoKarhu','VikkeläSaukko','ViisasPöllö','IloinenNorppa','RauhallinenHirvi','ReipasKettu'];
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(id==='chat'){setTimeout(()=>document.getElementById('messageInput').focus({preventScroll:true}),180)}}
+function toggleGroup(){const on=document.getElementById('optin').checked;document.getElementById('customizer').hidden=!on;document.getElementById('registerText').textContent=on?'Ilmoittaudu & liity ryhmäkeskusteluun':'Ilmoittaudu tapahtumaan'}
+function randomizeNick(){const n=animalNicks[Math.floor(Math.random()*animalNicks.length)]+'_'+Math.floor(10+Math.random()*90);document.getElementById('nickname').value=n}
+function register(){const joining=document.getElementById('optin').checked;const nick=document.getElementById('nickname').value.trim();if(joining&&!nick){document.getElementById('nickname').focus();toast('Lisää ensin nimimerkki');return}document.getElementById('confirmationText').textContent=joining?`Sinut on lisätty neljän hengen ennakkoryhmään nimimerkillä ${nick}. Ryhmä odottaa sinua chatissa.`:'Ilmoittautumisesi tapahtumaan on valmis. Voit liittyä porukkahakuun myöhemmin.';document.getElementById('successModal').classList.add('open')}
+function closeModal(){document.getElementById('successModal').classList.remove('open')}
+function openChat(){closeModal();showScreen('chat')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('messageInput');const value=input.value.trim();if(!value)return;const node=document.createElement('div');node.className='message mine';const time=new Date().toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'});const nick=document.getElementById('nickname').value.trim()||'RohkeaIlves';node.innerHTML=`<div class="message-meta"><strong>Sinä (${escapeHTML(nick)} 🐾)</strong><span>${time}</span></div><div class="bubble">${escapeHTML(value)}</div><div class="message-meta">Lähetetty juuri nyt <span class="icon" class="inline-style-20">done</span></div>`;document.getElementById('typing').before(node);input.value='';node.scrollIntoView({behavior:'smooth',block:'end'})});
+document.getElementById('successModal').addEventListener('click',e=>{if(e.target.id==='successModal')closeModal()});
+toggleGroup();
+</script>
+</body>
+</html>
